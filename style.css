@@ -20,15 +20,26 @@ img {
 .wrapper {
     margin-inline: auto;
     max-inline-size: 1000px;
-    padding-inline: 1.5rem;
+    padding-inline: 1rem;
 }
 
 /* Navigation Menu Bar */
 
+header.navigation {
+    background-color: papayawhip;
+    padding-inline: 1rem;
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
 nav ul {
     display: flex;
     flex-direction: row;
-    justify-content: right;
+    justify-content: center;
     flex-wrap: wrap;
     gap: 1rem;
 
@@ -37,14 +48,14 @@ nav ul {
     margin-block: 0;
 }
 
-header a {
+header.navigation a {
     color: sienna;
     display: inline-block;
     padding: 1rem;
     text-decoration: none;
 }
 
-header a:hover {
+header.navigation a:hover {
     color: orange;
     text-decoration: underline;
 }
@@ -56,12 +67,34 @@ header a:hover {
 
 /* Hero Image Section */
 
+.wrapper > :not(header.hero) {
+    padding: 1.5rem;
+}
+
+header.hero {
+    display: grid;
+    grid-template-areas: "hero";
+}
+
+.left-image {
+    grid-area: hero;
+    justify-self: left;
+}
+
+.right-image {
+    grid-area: hero;
+    justify-self: right;
+}   
+
+header.hero > * {
+    grid-area: hero;
+}
+
 .hero_content {
     /* Grid */
     display: grid;
     gap: 0.5rem;
     place-content: center;
-    place-items: center;
 
     /* Text  */
     color: white;
@@ -83,8 +116,22 @@ header a:hover {
 /* Media Queries and Content Queries */
 
 @media (width < 600px) {
-    header {
+    /* Navigation Menu Bar */
+    
+    header.navigation {
         flex-direction: column;
         align-items: center;
     }
+
+    /* Hero Image Section */
+
+    .left-image {
+        grid-area: hero;
+        justify-self: center;
+    }
+
+    .right-image {
+        grid-area: hero;
+        justify-self: center;
+    }   
 }
