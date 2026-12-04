@@ -34,7 +34,6 @@ main {
 }
 
 footer {
-    position: fixed;
     bottom: 0;
     width: 100%;
 
@@ -177,6 +176,22 @@ dd {
 /* Work Section */
 .work {
     color: #032418;
+}
+
+.work-item {
+    /* Content */
+    max-width: 500px;
+    height: auto;
+
+    /* Border */
+    border-width: 10px;
+
+    border-style: solid; 
+    border-color: rgb(6,64,43); 
+
+    /* Margin */
+    margin-block: 1rem;
+    margin-inline: auto;
 }
 
 /* Media Queries and Content Queries */
